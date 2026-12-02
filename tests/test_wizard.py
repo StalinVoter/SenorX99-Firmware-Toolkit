@@ -60,7 +60,7 @@ def built(w,tmp_path):
 
 def test_six_clickable_tabs_and_sequential_action_gates(window):
  _,w,_=window
- assert w.windowTitle()=='SenorX99 v0.931' and w.stack.count()==6
+ assert w.windowTitle()=='SenorX99 v0.932' and w.stack.count()==6
  assert w.completed_steps()==[True,False,False,False,False,False]
  for index,b in enumerate(w.nav_buttons):
   assert b.isEnabled();b.click();assert w.stack.currentIndex()==index
@@ -239,6 +239,26 @@ def test_language_flags_remain_available_on_locked_pages(window):
   w.language_flag_buttons[5]['pt-BR'].click()
   assert w.catalog.code=='pt-BR' and not w.page_bodies[5].isEnabled()
  finally:w._select_language('en')
+
+
+def test_revoked_fpt_driver_shows_recovery_steps_on_both_pages(window):
+    _, w, _ = window
+    w.fpt_probe = dict(ready=False, reason='driver-certificate-revoked')
+    try:
+        for language, blocklist in (
+            ('en', 'Microsoft Vulnerable Driver Blocklist'),
+            ('pt-BR', 'Lista de bloqueio de drivers vulneráveis da Microsoft'),
+        ):
+            w._select_language(language)
+            for label in (w.fpt_status_label, w.finish_fpt_status):
+                message = label.text()
+                assert blocklist in message
+                assert 'pmxdrv.sys' in message and '0x800B010C' in message
+                assert w.t('fpt.check') in message
+                assert w.load_rom_btn.text() in message
+            assert not w.dump_btn.isEnabled() and w.load_rom_btn.isEnabled()
+    finally:
+        w._select_language('en')
 
 
 @pytest.mark.parametrize('name',[g.name for g in inventory.TOOL_GROUPS])

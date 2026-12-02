@@ -72,7 +72,7 @@
     "fpt.checking": "Verificando se o Intel FPT consegue acessar o BIOS deste computador… Você ainda pode carregar uma ROM existente.",
     "fpt.ready": "A extração e a gravação do BIOS estão disponíveis.",
     "fpt.memory_integrity": "A Integridade da memória do Windows está ativa e o Intel FPT não conseguiu acessar o BIOS. Abra Segurança do Windows → Segurança do dispositivo → Detalhes do isolamento do núcleo, desative a Integridade da memória, reinicie o Windows e verifique novamente o acesso ao BIOS. Você ainda pode carregar uma ROM existente, modificá-la e salvá-la.",
-    "fpt.revoked": "O Windows rejeitou o driver do Intel FPT porque o certificado dele foi revogado (0x800B010C). A permissão de administrador não resolve esse erro de confiança no driver. Use outro método de gravação compatível. Você ainda pode carregar, modificar e salvar arquivos de ROM.",
+    "fpt.revoked": "O Windows bloqueou o driver do Intel FPT (pmxdrv.sys, 0x800B010C). Abra Segurança do Windows → Segurança do dispositivo → Detalhes do isolamento do núcleo → Lista de bloqueio de drivers vulneráveis da Microsoft. Se decidir desativar a lista temporariamente, reinicie o Windows, abra o SenorX99 e clique em Verificar acesso ao BIOS. A Integridade da memória, o Controle Inteligente de Aplicativos ou o modo S ainda podem manter o bloqueio ativo. Depois de usar o FPT, reative a lista de bloqueio e reinicie o Windows. Para usar uma cópia do BIOS que você já tem, clique em Procurar arquivo de ROM…",
     "fpt.blocked": "O Intel FPT não consegue acessar o BIOS deste computador. A saída de diagnóstico contém o erro exato. Você ainda pode carregar uma ROM existente, modificá-la e salvá-la.",
     "fpt.operation": "Operação do BIOS",
     "fpt.output": "Saída do console do FPT",

@@ -72,7 +72,7 @@
     "fpt.checking": "Checking whether Intel FPT can access this computer's BIOS… You can still load an existing ROM.",
     "fpt.ready": "BIOS dumping and flashing are available.",
     "fpt.memory_integrity": "Windows Memory integrity is running and Intel FPT could not access the BIOS. Open Windows Security → Device security → Core isolation details, turn Memory integrity Off, then restart Windows and check BIOS access again. Loading an existing ROM, modifying it and saving it remain available.",
-    "fpt.revoked": "Windows rejected the Intel FPT driver because its certificate was revoked (0x800B010C). Administrator permission does not fix this driver trust error. Use another supported flashing method. Loading, modifying and saving ROM files remain available.",
+    "fpt.revoked": "Windows blocked the Intel FPT driver (pmxdrv.sys, 0x800B010C). Open Windows Security → Device security → Core isolation details → Microsoft Vulnerable Driver Blocklist. If you choose to turn the blocklist off temporarily, restart Windows, reopen SenorX99 and click Check BIOS access. Memory integrity, Smart App Control or S mode can still enforce the blocklist. After using FPT, turn the blocklist back on and restart Windows. To work with an existing BIOS dump, click Browse for a ROM file…",
     "fpt.blocked": "Intel FPT cannot access the BIOS on this computer. The diagnostic output contains the exact error. Loading an existing ROM, modifying it and saving it remain available.",
     "fpt.operation": "BIOS operation",
     "fpt.output": "FPT console output",
