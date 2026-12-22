@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MSVC = re.compile(r'^(?:msvcp140(?:_[a-z0-9_]+)?|vcruntime140(?:_[a-z0-9_]+)?|concrt140|vcamp140|vccorlib140|vcomp140)\.dll$', re.I)
 PYTHON_VERSION = (3, 13, 14)
 PINS = {
+    'truststore': '0.10.5',
     'PySide6': '6.10.3', 'PySide6_Essentials': '6.10.3',
     'PySide6_Addons': '6.10.3', 'shiboken6': '6.10.3',
     'pyinstaller': '6.22.3', 'pyinstaller-hooks-contrib': '2026.9',

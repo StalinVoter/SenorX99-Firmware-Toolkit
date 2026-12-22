@@ -10,7 +10,7 @@ import tempfile
 import time
 from typing import Callable
 from urllib.parse import urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import Request
 import zipfile
 
 from .constants import (
@@ -18,6 +18,7 @@ from .constants import (
     UEFIREPLACE_VERSION, UEFIREPLACE_SHA256, UEFIREPLACE_DOWNLOAD_URL,
     UEFIREPLACE_ARCHIVE_SHA256,
 )
+from .download_https import urlopen
 from .sessionlog import log
 from .tools import app_directory, sha256_file
 
@@ -52,7 +53,7 @@ TOOL_SPECS = (
              byte_patches=((0x1814F, 0x09, 0x00), (0x3C721, 0x0E, 0x00), (0x3C724, 0x80, 0x00))),
     ToolSpec('ChangeLogo.exe', '', 'aacf50e75f8c954047e93986315fc25cfa4619697c2f32f04889646c59fcdbd3',
              16418304,
-             'https://raw.githubusercontent.com/scx567888/AMI-ChangeLogo/ef5125d6732a2d1b4f6dbe28c1439939c4aadafe/ChangeLogo.exe',
+             'https://raw.githubusercontent.com/tmghd272/bc250-custom-bios-logo/25a2df38095d5d08cae5796eeb20e81521c36dbf/ChangeLogo.exe',
              'aacf50e75f8c954047e93986315fc25cfa4619697c2f32f04889646c59fcdbd3', 16418304),
 )
 TOOLS_BY_NAME = {spec.name: spec for spec in TOOL_SPECS}

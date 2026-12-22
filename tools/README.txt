@@ -38,7 +38,7 @@ Downloaded SHA-256: bbc3e75905997ddc05c523e57a72e49bbfcaf84dca64e460f10f8553b7fd
 ChangeLogo.exe
 Installed bytes: 16418304
 Installed SHA-256: aacf50e75f8c954047e93986315fc25cfa4619697c2f32f04889646c59fcdbd3
-Pinned source: https://raw.githubusercontent.com/scx567888/AMI-ChangeLogo/ef5125d6732a2d1b4f6dbe28c1439939c4aadafe/ChangeLogo.exe
+Pinned source: https://raw.githubusercontent.com/tmghd272/bc250-custom-bios-logo/25a2df38095d5d08cae5796eeb20e81521c36dbf/ChangeLogo.exe
 Downloaded SHA-256: aacf50e75f8c954047e93986315fc25cfa4619697c2f32f04889646c59fcdbd3
 
 The MMTool source is prepared with three fixed byte changes to reproduce the exact previously validated utility. Both source and installed hashes are mandatory.
