@@ -103,6 +103,9 @@ try {
         $StartInfo.UseShellExecute = $false
         $StartInfo.WorkingDirectory = $CaseDir
         $StartInfo.EnvironmentVariables['X99_TOOLKIT_HOME'] = $CaseDir
+        if ($CaseName -ne 'gui') {
+            $StartInfo.EnvironmentVariables.Remove('X99_TEST_TOOL_DOWNLOADS')
+        }
         if ($CaseName -eq 'conflicting-dlls') {
             foreach ($Dll in @('Qt6Core.dll','Qt6Gui.dll','Qt6Widgets.dll',
                     'shiboken6.abi3.dll','pyside6.abi3.dll','msvcp140.dll',
@@ -126,7 +129,7 @@ try {
         }
         if (-not (Test-Path -LiteralPath $Output)) { throw "$CaseName produced no JSON result." }
         $Result = Get-Content -LiteralPath $Output -Raw | ConvertFrom-Json
-        if ($Result.success -ne $true -or $Result.version -ne '0.932') {
+        if ($Result.success -ne $true -or $Result.version -ne '0.933') {
             Write-RuntimeTestDiagnostics -CaseDir $CaseDir -Reports $Reports -CaseName $CaseName -Output $Output
             throw "$CaseName reported failure."
         }
@@ -134,6 +137,12 @@ try {
         if ($CaseName -in @('gui','conflicting-dlls') -and $Result.platform -ne 'windows') { throw 'The actual Windows Qt platform was not tested.' }
         if ($CaseName -in @('gui','conflicting-dlls') -and $Result.drag_drop_verified -ne $true) { throw 'The packaged GUI file-drop test did not pass.' }
         if ($CaseName -eq 'helper-transport' -and ($Result.result.transport_verified -ne $true -or $Result.hardware_access -ne $false)) { throw 'The packaged helper exchange did not pass.' }
+        if ($CaseName -eq 'gui' -and $env:X99_TEST_TOOL_DOWNLOADS -eq '1') {
+            $ExpectedTools = @('UEFIReplace.exe', 'ChangeLogo.exe')
+            if ((@($Result.verified_tool_downloads) -join ',') -ne ($ExpectedTools -join ',')) {
+                throw 'The packaged GUI did not verify every required live tool download.'
+            }
+        }
         $Results.Add([pscustomobject]@{case=$CaseName; success=$true; exe_sha256=$Result.exe_sha256})
         $Logs = Join-Path $CaseDir 'LOGS'
         if (Test-Path -LiteralPath $Logs) {

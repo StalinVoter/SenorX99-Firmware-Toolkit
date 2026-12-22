@@ -248,6 +248,13 @@ def runtime_self_test(kind: str) -> int:
                 if dropped != [sample.resolve(), sample.resolve()]:
                     raise RuntimeError('Packaged GUI file drops did not reach ROM loading.')
                 result['drag_drop_verified'] = True
+            if os.environ.get('X99_TEST_TOOL_DOWNLOADS') == '1':
+                from .tool_inventory import install_tool
+
+                with tempfile.TemporaryDirectory(prefix='X99-download-test-') as temporary:
+                    result['verified_tool_downloads'] = [
+                        install_tool(name, Path(temporary)).name for name in ('UEFIReplace.exe', 'ChangeLogo.exe')
+                    ]
             audit_loaded()
             result['qt_version'] = core.qVersion()
             result['platform'] = app.platformName()

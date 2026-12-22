@@ -13,7 +13,7 @@ for source in (Path(sys.base_prefix) / 'LICENSE.txt', Path(sys.base_prefix) / 'L
 else:
     raise RuntimeError('The official Python license file is missing.')
 shutil.copytree(Path(__file__).resolve().parents[1] / 'licenses', root / 'notices', dirs_exist_ok=True)
-for package in ('PySide6', 'PySide6_Essentials', 'PySide6_Addons', 'shiboken6', 'pyinstaller', 'Pillow'):
+for package in ('PySide6', 'PySide6_Essentials', 'PySide6_Addons', 'shiboken6', 'pyinstaller', 'truststore', 'Pillow'):
     distribution = metadata.distribution(package)
     for relative in distribution.files or []:
         if any('licens' in component.casefold() or 'copying' in component.casefold() for component in relative.parts):

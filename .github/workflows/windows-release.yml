@@ -1,12 +1,14 @@
 name: Windows release
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish the validated v0.931 GitHub release
+        description: Publish the validated GitHub release
         type: boolean
         default: false
 
@@ -24,9 +26,6 @@ jobs:
     defaults:
       run:
         shell: pwsh
-    env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
     steps:
       - name: Check out exact source commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -48,6 +47,8 @@ jobs:
             }
           }
       - name: Build and validate Windows executables
+        env:
+          X99_TEST_TOOL_DOWNLOADS: "1"
         run: |
           & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File INSTALL-BUILD-PREREQUISITES.ps1
           if ($LASTEXITCODE -ne 0) { throw "Windows build or validation failed: $LASTEXITCODE" }
@@ -78,9 +79,11 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
       - name: Publish validated release
-        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish)
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish))
         env:
           APP_VERSION: ${{ steps.version.outputs.value }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           $Tag = "v$env:APP_VERSION"
           $Archive = "SenorX99-$Tag-Windows-x64.zip"
